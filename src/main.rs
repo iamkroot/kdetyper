@@ -22,6 +22,7 @@ use reis::{
 use tokio::{process::Command, sync::Mutex};
 use xkbcommon::xkb;
 
+const APP_ID: &str = "net.local.kdetyper";
 const SHORTCUT_ID: &str = "type-clipboard";
 const DEFAULT_TRIGGER: &str = "CTRL+ALT+SHIFT+v";
 const DEFAULT_DELAY_MS: u64 = 5;
@@ -303,6 +304,10 @@ fn parse_delay_ms() -> u64 {
 #[tokio::main(flavor = "current_thread")]
 async fn main() -> Result<()> {
     let delay = Duration::from_millis(parse_delay_ms());
+
+    ashpd::register_host_app(APP_ID.try_into()?)
+        .await
+        .context("register host app_id with xdg-desktop-portal")?;
 
     println!("Connecting to RemoteDesktop portal (EIS)...");
     let (_rd_proxy, _rd_session, ei_conn, mut ei_events) = connect_eis().await?;
