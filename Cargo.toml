@@ -1,0 +1,15 @@
+[package]
+name = "kdetyper"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0"
+ashpd = { version = "0.14", features = ["global_shortcuts", "remote_desktop", "screencast"] }
+futures = "0.3"
+reis = { version = "0.7", features = ["tokio"] }
+tokio = { version = "1", features = ["rt", "macros", "net", "process", "sync", "time"] }
+xkbcommon = "0.8"
+
+[profile.release]
+lto = true
